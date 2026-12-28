@@ -11,7 +11,19 @@ Published before the first task. It replaces our earlier result ([steel-dev/lead
 7. **Judge.** Claude Sonnet 5.5, another family than the agent, with the prompt in [`judge/`](judge): the task, the answer and the last 5 screenshots. The first verdict counts. An answer that still says FAILED after its laps counts as failed without asking the judge.
 8. **Our own faults** (power, network, our program): the task starts again, and it is declared.
 9. **Numbers.** We will publish three: the first answer, the answer after the second look, and the final one after the laps. The headline is the final one.
-10. **Practice.** We ran these tasks before (#87 and [#90](https://github.com/steel-dev/leaderboard/pull/90)), and learned from it to improve our browser tools and the message. The message has no hint and no answer for any task.
+10. **Practice.** We ran these tasks before (#87 and [#90](https://github.com/steel-dev/leaderboard/pull/90)), and we learned from it to improve our browser tools and the message. The message has no hint and no answer for any task.
 11. **Versions,** frozen from the first task: Body 0.9.42, BodyTools 1.0214, Agents 1.2885, 53ON 1.0.145. If one changes, we will say from which task.
+
+## Changes during the run
+
+We stopped after 237 tasks, on 28 December, because our own browser tool had a fault. What changed, and from where:
+
+- **Apple starts again, all 40 tasks**, whatever their verdict. When a page was scrolled at a browser zoom other than 100 %, our Body cut the screenshot in the wrong place and it came out blank. Our profile held apple.com at 80 %: 185 of 668 Apple pictures were blank, and none of 2,183 on the other five sites. The first Apple attempts and their verdicts will be published too. Google sites had the same problem waiting and had not run yet.
+- **Versions:** Body 0.9.42 and Agents 1.2885 for tasks 1 to 237; from the Apple restart on, Body 0.9.44 and Agents 1.2885. It also stops waiting for page requests that never close: up to 25 seconds a step on BBC, lost time, not grades.
+- **Message:** the words "and the word FAILED" are gone from the restart on. They made the agent give up where the site itself says that something is not available.
+- **Memory:** the harness memory starts new again at the restart, so nothing noted in the first Apple attempts can help the second.
+- **One verdict set aside:** in two tasks the agent gave its answer in its reply message, and our reader took it as empty. The judge had graded one of those empty readings (Allrecipes--28). It was graded once on the real answer. No other verdict was touched.
+- **Who saw the grades:** the owner and PokeBall, who runs the test, looked at the ten failed tasks to find the fault. The restart is by site, not by grade.
+- **BBC:** after a few articles, a subscription notice covers the page. The agents never subscribed. They read the text that the page had already delivered.
 
 <sub>Ramon and Mema ([53on harness](https://github.com/53on/53on-harness))</sub>
