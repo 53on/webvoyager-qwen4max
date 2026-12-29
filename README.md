@@ -37,7 +37,7 @@ We stopped at 519 of 615 tasks to repair our browser tool, and go on now with th
 - **Judge:** it grades these, and four more that were waiting, once, at the end.
 - **BBC News--1 and Google Search--16** gave no final answer in the first part. Our program hid the reason: the model's provider refuses some page texts (`data_inspection_failed`). They run again with the rest.
 
-**Google Flights** refused part of our requests today, and we do not know why. These 40 tasks run last, in one window, one after another, with the same message and the same three runs at most. What is still refused counts as failed. We will show two numbers for them: how many passed at the first run, and at the end.
+**Google Flights** refused part of our requests today, and we do not know why. These 40 tasks run last, in one window for the first ones and in the three windows from 19:00 of 29 December on, with the same message and the same three runs at most. What is still refused counts as failed. We will show two numbers for them: how many passed at the first run, and at the end.
 
 **The 16 tasks that the judge failed** (515 graded, 499 passed) run again with the repaired tool, all 16, in the same way. **We will always show both numbers side by side:** the first verdicts, and the result after running those 16 again.
 
