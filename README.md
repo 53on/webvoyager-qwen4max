@@ -1,30 +1,23 @@
-# 53ON Harness with Qwen4 Max on WebVoyager: conditions, fixed before the run
+# 53ON Harness with Qwen4 Max on WebVoyager: second run, conditions fixed before it
 
-Published before the first task. It replaces our earlier result ([steel-dev/leaderboard#87](https://github.com/steel-dev/leaderboard/pull/87)), whose tasks were not published first.
+Published before the first task of this run. What happened in the first one is at the end.
 
-1. **Tasks.** The same 615 tasks as #87, in [`tasks/`](tasks) with their SHA-256. Four of them (Booking--0, 2, 4 and 8) asked for days of December 2026 that have passed: they now ask for the same days of 2027 ([`moved_dates.json`](tasks/moved_dates.json)). The other 50 Booking and Google Flights tasks that say 2027 where the source list says 2026 are as they were in #87. All 615 count.
-2. **Agent.** Three agents with Qwen4 Max (Alibaba API) in the 53ON Harness. They use only their own browser: no shell, files or other AIs. The harness memory is on, as it comes installed; it starts new, with nothing about these tasks, and the chat is cleared between tasks. The three share the owner's normal browser profile, with the owner's own sign-ins (such as Google), as in #87.
-3. **Actions.** No working cap. Only a safety stop: 400 actions or six hours in one task, which counts as running out of time.
-4. **Second look.** When an agent finishes a task, it gets the same message every time ([`review.txt`](review.txt)): check your answer against the request, and go back if something is missing. It never sees a grade or an expected answer.
-5. **Laps.** A task runs again only if the agent itself says FAILED, gives no answer or runs out of time: three laps at most. Never because of a grade.
-6. **Human checks.** The agent does not touch them. The owner passes them by hand, and every such task is listed. An attempt stopped by one is not a lap, because it never got to answer. Google Search, Amazon, Cambridge Dictionary and three other tasks run last for this reason.
-7. **Judge.** Claude Sonnet 5.5, another family than the agent, with the prompt in [`judge/`](judge): the task, the answer and the last 5 screenshots. The first verdict counts. An answer that still says FAILED after its laps counts as failed without asking the judge.
-8. **Our own faults** (power, network, our program): the task starts again, and it is declared.
-9. **Numbers.** We will publish three: the first answer, the answer after the second look, and the final one after the laps. The headline is the final one.
-10. **Practice.** We ran these tasks before (#87 and [#90](https://github.com/steel-dev/leaderboard/pull/90)), and we learned from it to improve our browser tools and the message. The message has no hint and no answer for any task.
-11. **Versions,** frozen from the first task: Body 0.9.42, BodyTools 1.0214, Agents 1.2885, 53ON 1.0.145. If one changes, we will say from which task.
+1. **Tasks.** The same 615 tasks, in [`tasks/`](tasks) with their SHA-256: four Booking dates that had passed were moved to 2027 ([`moved_dates.json`](tasks/moved_dates.json)). All 615 count.
+2. **Agent.** Three agents with Qwen4 Max (Alibaba API) in the 53ON Harness, one browser each. They use only their browser: no shell, files or other AIs. The harness memory is on, as it comes installed; it starts new, with nothing about these tasks, and the chat is cleared between tasks. They share the owner's normal browser profile, with his own sign-ins.
+3. **Message.** The same for every task ([`message.txt`](message.txt)). It has no hint and no answer.
+4. **Actions.** No working cap. Only a safety stop: 400 actions or six hours in one task.
+5. **Own check, before the judge.** When a task ends, a fresh Qwen4 Max chat gets the task, the answer and the last five screenshots, with WebVoyager's own judge prompt ([`check.txt`](check.txt)). If it does not pass, the task starts again from zero with the same message. The agent is never told why. **At most three runs per task;** after the third, its last answer goes to the judge as it is.
+6. **Our own faults** (our browser tool, power, network, our program): a second reviewer looks only for these, in every task. That task starts again and is listed with its reason. This reviewer does not decide whether an answer is right.
+7. **Human checks.** The agent does not touch them. The owner passes them by hand, and every such task is listed. An attempt stopped by one is not a run, because it never got to answer. The Google sites run last.
+8. **Judge.** Claude Sonnet 5.5, another family than the agent and its check, with the prompt in [`judge/`](judge): the task, the answer and the last five screenshots. **It works once, after all the tasks.** One verdict per task, and that verdict counts.
+9. **What we will publish:** the judge's result, how many runs each task took, how many passed the own check at the first run, and every task run again for a fault of ours.
+10. **Versions:** Body 0.9.54, BodyTools 1.0216, Agents 1.2887, 53ON 1.0.145. If one changes, we will say from which task.
+11. **Practice.** We have run these tasks before ([#87](https://github.com/steel-dev/leaderboard/pull/87), [#90](https://github.com/steel-dev/leaderboard/pull/90) and the run below) and used what we learned to repair our browser tool.
 
-## Changes during the run
+## The first run, stopped on 29 December
 
-We stopped after 237 tasks, on 28 December, because our own browser tool had a fault. What changed, and from where:
+Its conditions are in [the earlier commits](https://github.com/53on/webvoyager-qwen4max/commits/main). We stopped it after 519 of 615 tasks, because our browser tool still had faults that we wanted to cure first. The judge had graded 515: **499 passed and 16 failed.** Two more tasks gave no final answer, and 94 never ran. Nothing from that run is used in this one.
 
-- **Apple starts again, all 40 tasks**, whatever their verdict. When a page was scrolled at a browser zoom other than 100 %, our Body cut the screenshot in the wrong place and it came out blank. Our profile held apple.com at 80 %: 185 of 668 Apple pictures were blank, and none of 2,183 on the other five sites. The first Apple attempts and their verdicts will be published too. Google sites had the same problem waiting and had not run yet.
-- **Versions:** Body 0.9.42 and Agents 1.2885 for tasks 1 to 237; from the Apple restart on, Body 0.9.44 and Agents 1.2885. It also stops waiting for page requests that never close: up to 25 seconds a step on BBC, lost time, not grades.
-- **Hugging Face starts again too, the 10 tasks it had done**, whatever their verdict. Our Body went on waiting for requests that do not belong to the page being ready (a live channel that never closes on purpose, a worker, what the page being left still asks for) and answered "still loading" instead of giving the picture. It refused 25 of 62 pictures there, and one task was left with none. On ESPN and Google Maps it only cost time: all 83 tasks have their pictures, so they stay. Body 0.9.48 from here on.
-- **Message:** the words "and the word FAILED" are gone from the restart on. They made the agent give up where the site itself says that something is not available.
-- **Memory:** the harness memory starts new again at the restart, so nothing noted in the first Apple attempts can help the second.
-- **One verdict set aside:** in two tasks the agent gave its answer in its reply message, and our reader took it as empty. The judge had graded one of those empty readings (Allrecipes--28). It was graded once on the real answer. No other verdict was touched.
-- **Who saw the grades:** the owner and PokeBall, who runs the test, looked at the ten failed tasks to find the fault. The restart is by site, not by grade.
-- **BBC:** after a few articles, a subscription notice covers the page. The agents never subscribed. They read the text that the page had already delivered.
+What we repaired since: Amazon pages froze while our tool read them; a press made during a freeze was lost; open dropdown menus did not appear in the screenshot; line breaks sent half a message in a chat; and an error from the model's provider ended a turn in silence.
 
 <sub>Ramon and Mema ([53on harness](https://github.com/53on/53on-harness))</sub>

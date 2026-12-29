@@ -1,6 +1,0 @@
-Before you hand it in, look at it once more as if someone else had written it.
-- Go through the request part by part. Is each part answered, and did you see it on the site?
-- If it asks for the latest, the cheapest, how many or a list, make sure you looked at all of it: the picture tells you which keys move the view (Page Down, End, or to the sides), and there may be a next page.
-- If something is missing or you are not sure, go back and finish it.
-- Then leave on screen the page that shows the answer and take one screenshot of it; if it takes more than one page, one of each.
-End with one line ANSWER: in English with the complete answer, with its names, dates and numbers.
