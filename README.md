@@ -11,6 +11,8 @@ Published before the first task. It replaces our earlier result ([steel-dev/lead
 
 Both numbers go together, always. The judge failed 25 tasks; 24 of them got a second verdict and 14 passed. The other one, Google Flights--26, met a human check and stays failed. Every verdict, first and second: [`verdicts.json`](verdicts.json).
 
+**The evidence, task by task:** the answer, the verdict and the judge's reason in [`evidence/first.jsonl`](evidence/first.jsonl) and, for the ones run again, [`evidence/second.jsonl`](evidence/second.jsonl); the last five screenshots, the ones the judge saw, in [`evidence/screenshots/`](evidence/screenshots). The owner's name, address, account and mail are covered in these copies, after the judging; Amazon's top bar is covered whole.
+
 | Site | Tasks | First verdict | After running the failed ones again |
 |---|---|---|---|
 | Allrecipes | 40 | 40 | 40 |
@@ -37,7 +39,6 @@ Also to say:
 - **The own check was softer than the judge.** It had approved 14 of the first 15 repeated tasks; the judge passed 7 of them.
 - **A blind review.** Another session graded 40 tasks before it saw any verdict, and agreed with the judge on 39. It is the same model as the judge.
 - **Starts over, for faults of ours:** all 40 Apple tasks, and the ten Hugging Face tasks already done, began again after the browser tool gave blank or missing screenshots.
-- The answers, the judge's reasons and the screenshots will be added here once the owner's private data is covered in them.
 
 ## Conditions, as they were published before each part
 
