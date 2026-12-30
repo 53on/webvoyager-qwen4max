@@ -2,6 +2,45 @@
 
 Published before the first task. It replaces our earlier result ([steel-dev/leaderboard#87](https://github.com/steel-dev/leaderboard/pull/87)), whose tasks were not published first.
 
+## Results (29 December 2026)
+
+| | Passed | |
+|---|---|---|
+| **First verdict of the judge** | **590 of 615** | **95.93 %** |
+| **After running the failed ones again, once each** | **604 of 615** | **98.21 %** |
+
+Both numbers go together, always. The judge failed 25 tasks; 24 of them got a second verdict and 14 passed. The other one, Google Flights--26, met a human check and stays failed. Every verdict, first and second: [`verdicts.json`](verdicts.json).
+
+| Site | Tasks | First verdict | After running the failed ones again |
+|---|---|---|---|
+| Allrecipes | 40 | 40 | 40 |
+| Amazon | 40 | 39 | 39 |
+| Apple | 40 | 37 | 38 |
+| ArXiv | 43 | 41 | 42 |
+| BBC News | 39 | 37 | 38 |
+| Booking | 40 | 39 | 39 |
+| Cambridge Dictionary | 41 | 40 | 40 |
+| Coursera | 40 | 40 | 40 |
+| ESPN | 44 | 41 | 43 |
+| GitHub | 41 | 40 | 41 |
+| Google Flights | 40 | 33 | 38 |
+| Google Map | 40 | 38 | 39 |
+| Google Search | 42 | 42 | 42 |
+| Huggingface | 39 | 38 | 39 |
+| Wolfram Alpha | 46 | 45 | 46 |
+| **All** | **615** | **590** | **604** |
+
+Also to say:
+
+- **One repeated pass is unusual.** In the second run of Google Flights--24 the agent opened Chrome's own settings and switched JavaScript for google.com while it fought the site's error. Without it, the second number is 603.
+- **The dates of three flights** moved to January (below). No. 4 and 5 failed first with the old dates and passed with the new ones.
+- **The own check was softer than the judge.** It had approved 14 of the first 15 repeated tasks; the judge passed 7 of them.
+- **A blind review.** Another session graded 40 tasks before it saw any verdict, and agreed with the judge on 39. It is the same model as the judge.
+- **Starts over, for faults of ours:** Apple (40 tasks) and Hugging Face (39) began again whole after the browser tool gave blank or missing screenshots.
+- The answers, the judge's reasons and the screenshots will be added here once the owner's private data is covered in them.
+
+## Conditions, as they were published before each part
+
 1. **Tasks.** The same 615 tasks as #87, in [`tasks/`](tasks) with their SHA-256. Four of them (Booking--0, 2, 4 and 8) asked for days of December 2026 that have passed: they now ask for the same days of 2027 ([`moved_dates.json`](tasks/moved_dates.json)). The other 50 Booking and Google Flights tasks that say 2027 where the source list says 2026 are as they were in #87. All 615 count.
 2. **Agent.** Three agents with Qwen4 Max (Alibaba API) in the 53ON Harness. They use only their own browser: no shell, files or other AIs. The harness memory is on, as it comes installed; it starts new, with nothing about these tasks, and the chat is cleared between tasks. The three share the owner's normal browser profile, with the owner's own sign-ins (such as Google), as in #87.
 3. **Actions.** No working cap. Only a safety stop: 400 actions or six hours in one task, which counts as running out of time.
