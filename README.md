@@ -41,7 +41,7 @@ We stopped at 519 of 615 tasks to repair our browser tool, and go on now with th
 
 **Google Flights--4, 5 and 6** asked for 19 to 26 December, days that had passed before this run began; we missed them when we moved the Booking dates. Flights are not sold a year ahead, so they now ask for the same days of January 2027 ([`moved_dates_flights.json`](tasks/moved_dates_flights.json)). No. 6 had not run. No. 4 and 5 had run and failed: they keep that first verdict, and run again with the 16 below.
 
-**The 16 tasks that the judge failed** (515 graded, 499 passed) run again with the repaired tool, all 16, in the same way. **We will always show both numbers side by side:** the first verdicts, and the result after running those 16 again.
+**The 16 tasks that the judge failed** (515 graded, 499 passed) run again with the repaired tool, all 16, in the same way. The same holds for the tasks that the judge fails in this last part: all of them run again, once more, in the same way. **We will always show both numbers side by side:** the first verdicts, and the result after running those 16 again.
 
 Also to say: the model ran on three accounts of the owner, because two ran out of credits; the owner passed some human checks by hand, with the AI control switched off while he did it; and in five Amazon tasks one window had become narrower, so their screenshots are cut on the right.
 
