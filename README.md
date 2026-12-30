@@ -36,7 +36,7 @@ Also to say:
 - **The dates of three flights** moved to January (below). No. 4 and 5 failed first with the old dates and passed with the new ones.
 - **The own check was softer than the judge.** It had approved 14 of the first 15 repeated tasks; the judge passed 7 of them.
 - **A blind review.** Another session graded 40 tasks before it saw any verdict, and agreed with the judge on 39. It is the same model as the judge.
-- **Starts over, for faults of ours:** Apple (40 tasks) and Hugging Face (39) began again whole after the browser tool gave blank or missing screenshots.
+- **Starts over, for faults of ours:** all 40 Apple tasks, and the ten Hugging Face tasks already done, began again after the browser tool gave blank or missing screenshots.
 - The answers, the judge's reasons and the screenshots will be added here once the owner's private data is covered in them.
 
 ## Conditions, as they were published before each part
