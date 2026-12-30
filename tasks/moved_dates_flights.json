@@ -1,0 +1,20 @@
+{
+ "policy": "Three Google Flights tasks asked for days of December that had passed before the run began, 27 December 2026. Flights are not sold a year ahead, so they ask for the same days of January. Nothing else changed.",
+ "moved": [
+  {
+   "id": "Google Flights--4",
+   "before": "Search for one-way flights from New York to London on Dec. 26th and filter the results to show only non-stop flights.",
+   "after": "Search for one-way flights from New York to London on Jan. 26th and filter the results to show only non-stop flights."
+  },
+  {
+   "id": "Google Flights--5",
+   "before": "Find flights from Chicago to London on 20 December and return on 23 December.",
+   "after": "Find flights from Chicago to London on 20 January and return on 23 January."
+  },
+  {
+   "id": "Google Flights--6",
+   "before": "Search for a flight on December 19 and return on December 26 from Tel Aviv to Venice and Select First Class.",
+   "after": "Search for a flight on January 19 and return on January 26 from Tel Aviv to Venice and Select First Class."
+  }
+ ]
+}
